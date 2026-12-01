@@ -1,118 +1,166 @@
 #!/usr/bin/env python3
-"""Build the KA2 Research Showcase deck (Option 1: narrated PowerPoint, 5 slides).
-Speaker notes carry the full ~5-minute narration script (~700 words).
-The presenter must record narration + camera in PowerPoint (Record Slide Show)
-and verify playback in Slide Show mode before submitting.
+"""Rebuild the KA2 Research Showcase deck in the styling of the example deck
+Team1_Who_Does_the_Thinking_Now__1.pptx (dark navy / white alternating slides,
+Cambria headlines, Calibri labels, orange #E05A2B / gold #E8A33D / teal #2F8F8A).
+Content and speaker notes are carried over unchanged from the plain deck.
 """
 from pathlib import Path
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs"
-FIG_CI = OUT / "fig4_ap_ci.png"
+OLD = HERE / "ANLY530_KA2_Research_Showcase.pptx"
+
+NAVY = RGBColor(0x12, 0x18, 0x20)
+CARD_DARK = RGBColor(0x1E, 0x28, 0x33)
+QUOTE_DARK = RGBColor(0x24, 0x1A, 0x16)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+CARD_LIGHT = RGBColor(0xF1, 0xF4, 0xF8)
+ORANGE = RGBColor(0xE0, 0x5A, 0x2B)
+GOLD = RGBColor(0xE8, 0xA3, 0x3D)
+TEAL = RGBColor(0x2F, 0x8F, 0x8A)
+LIGHT = RGBColor(0xED, 0xF1, 0xF5)
+MUTED_L = RGBColor(0x97, 0xA6, 0xB4)
+MUTED_L2 = RGBColor(0x6E, 0x7C, 0x8A)
+FOOT_L = RGBColor(0xB9, 0xC5, 0xD1)
+DARK = RGBColor(0x17, 0x20, 0x2A)
+MUTED_D = RGBColor(0x5C, 0x69, 0x75)
+GREY_LINE = RGBColor(0xC3, 0xCD, 0xD6)
+
+old = Presentation(str(OLD))
+NOTES = [s.notes_slide.placeholders[1].text for s in old.slides]
 
 prs = Presentation()
 prs.slide_width = Inches(13.33)
 prs.slide_height = Inches(7.5)
 BLANK = prs.slide_layouts[6]
-TITLE_COLOR = RGBColor(0x1F, 0x3A, 0x5F)
-BODY_COLOR = RGBColor(0x22, 0x22, 0x22)
 
-def add_slide(title, bullets, notes, image=None):
-    slide = prs.slides.add_slide(BLANK)
-    tx = slide.shapes.add_textbox(Inches(0.6), Inches(0.35), Inches(12.1), Inches(0.9))
-    tf = tx.text_frame; tf.word_wrap = True
-    p = tf.paragraphs[0]; r = p.add_run(); r.text = title
-    r.font.size = Pt(32); r.font.bold = True; r.font.color.rgb = TITLE_COLOR
-    if image:
-        slide.shapes.add_picture(str(image), Inches(0.6), Inches(1.5), width=Inches(7.2), height=Inches(5.1))
-        tx = slide.shapes.add_textbox(Inches(8.2), Inches(1.5), Inches(4.5), Inches(5.1))
-    else:
-        tx = slide.shapes.add_textbox(Inches(0.6), Inches(1.5), Inches(12.1), Inches(5.1))
-    tf = tx.text_frame; tf.word_wrap = True
-    for i, b in enumerate(bullets):
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.space_after = Pt(14); p.level = 0
-        r = p.add_run(); r.text = "•  " + b
-        r.font.size = Pt(22); r.font.color.rgb = BODY_COLOR
-    foot = slide.shapes.add_textbox(Inches(0.6), Inches(7.0), Inches(12.1), Inches(0.4))
-    tf = foot.text_frame; tf.word_wrap = True
-    p = tf.paragraphs[0]; r = p.add_run()
-    r.text = "Kranthi Vanga  •  ANLY 530 — KA2 Final Research Paper  •  Leakage-Aware Purchase Conversion Prediction in Sponsored Search"
-    r.font.size = Pt(12); r.font.color.rgb = RGBColor(0x66, 0x66, 0x66)
-    slide.notes_slide.placeholders[1].text = notes
-    return slide
+def bg(slide, color):
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = color
 
-S1_NOTES = (
-    "Sponsored search advertisers spend money on the basis of a prediction: will this click become a purchase? "
-    "That prediction has to be made with only the information available when the click happens. "
-    "The problem is that retrospective logs mix click-time information with things that are only known after the purchase. "
-    "A model trained on that mixture can look almost perfect offline, with average precision above 0.95, and still be unusable in production. That matters because budgets, bids, and traffic decisions are all made on those scores. If the score is an artefact, the money follows the artefact. "
-    "My research asks a simple question: once every field is checked against the time it could have been known, what can a conversion model honestly establish?"
-)
-S2_NOTES = (
-    "I used the Criteo Sponsored Search Conversion Log: almost 16 million clicks from August to November 2020. "
-    "I drew two independent 500,000-click samples, split each one chronologically, 60-20-20, so the test set is always later in time than the training set. "
-    "I compared five logistic arms and gradient boosting on the same splits, and I audited every field for availability at click time — "
-    "checking sentinel patterns, single-feature performance, and drop-one ablations. "
-    "Average precision is my primary metric, because only about 10 percent of clicks convert, and a model that looks good on ROC-AUC can still be poor where it matters. I also checked calibration, because a model used to allocate budget needs probabilities that mean what they say, not just a good ordering."
-)
-S3_NOTES = (
-    "Here is the result. The contaminated baseline reaches average precision 0.955. "
-    "Remove one field — product price — and it falls to 0.181. That is a drop of 0.77, and it is not a sampling artefact: "
-    "the second sample gives 0.185, the 95 percent confidence interval is 0.176 to 0.187, and a redesigned 30-day embargo validation holds it at 0.169. "
-    "Why? Price is exactly zero for every non-conversion and positive for 93 percent of conversions. Price alone scores 0.940. "
-    "It encodes the outcome. Gradient boosting does not rescue it — the signal is in the feature set, not the algorithm. The conservative arm, which removes a different, timing-uncertain field instead, is indistinguishable from the baseline, so the problem was never that field. And the embargo test matters: even after a 30-day gap, so labels had time to mature, the contaminated baseline still scores 0.953, because the leak lives in the features, not in the split. "
-    "But the corrected model is still useful: its top decile converts at 21.5 percent, against a 9.9 percent base rate."
-)
-S4_NOTES = (
-    "What can and cannot be concluded? The corrected model is calibrated, stable across samples, weeks, and device groups, and worth about twice the base rate at the top of its ranking. "
-    "It is a ranking and triage tool, not a purchase detector — at a validation-chosen threshold it finds about half of all conversions while flagging 30 percent of clicks. "
-    "Limitations: the timing of one field, clicks in the past week, remains uncertain — its sentinel rate shows no extreme label dependence, but that is consistent with, not proof of, click-time availability. The hashed categories cannot be interpreted substantively; "
-    "and these numbers describe the 2020 Criteo log, not any other period. Above all, predictive performance does not establish causality."
-)
-S5_NOTES = (
-    "My contribution is a systematic feature-availability audit for data whose generating process is not fully documented. "
-    "It has six stages: map each field to the decision point, test sentinel rates by outcome, run single-feature diagnostics, "
-    "do drop-one ablations, check under temporal and embargo validation, and record the verdict per field — failing closed, so an undocumented field is treated as unavailable. "
-    "Next steps are to apply the audit at data ingestion, test grouped splitting by user and product, and validate on a later time period before any deployment claim. The full manuscript, code, and reproduction instructions are in the repository linked on this slide. "
-    "Thank you — I welcome your questions."
-)
+def tb(slide, x, y, w, h, text, font="Calibri", size=14, color=DARK, bold=False, italic=False):
+    box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = box.text_frame; tf.word_wrap = True
+    p = tf.paragraphs[0]; r = p.add_run(); r.text = text
+    r.font.name = font; r.font.size = Pt(size); r.font.bold = bold; r.font.italic = italic
+    r.font.color.rgb = color
+    return box
 
-add_slide("Why a 0.95 model can be useless",
-          ["Advertisers bid on post-click purchase probability — decided at click time",
-           "Retrospective logs mix click-time fields with post-outcome fields",
-           "A model can score AP > 0.95 offline and still be undeployable",
-           "Research question: what survives a feature-availability audit?"],
-          S1_NOTES)
-add_slide("What I investigated — and how",
-          ["Criteo Sponsored Search Conversion Log: 15,995,634 clicks, Aug–Nov 2020",
-           "Two independent 500,000-click samples (seeds 530, 531); chronological 60/20/20 splits",
-           "Arms A–E + gradient boosting on identical splits; primary metric: average precision",
-           "Audit: sentinel rates, single-feature AP, drop-one ablations, bootstrap CIs (2,000 resamples)"],
-          S2_NOTES)
-add_slide("The cliff: 0.955 → 0.181",
-          ["Removing product_price alone costs 0.774 AP",
-           "Second sample: 0.185  •  95% CI [0.176, 0.187]  •  30-day embargo: 0.169",
-           "Price alone: AP 0.940 — 0.0 for every non-conversion",
-           "Corrected model still useful: top decile converts at 21.5% vs 9.9% base rate"],
-          S3_NOTES, image=FIG_CI)
-add_slide("What can — and cannot — be concluded",
-          ["Corrected model: calibrated (ECE 0.009), stable across samples, weeks, subgroups",
-           "Ranking / triage tool, not a purchase detector: recall 0.54 at the operating threshold",
-           "Limitations: nb_clicks_1week timing uncertain; hashed categories uninterpretable; 2020 log only",
-           "Performance ≠ causality"],
-          S4_NOTES)
-add_slide("Contribution and next steps",
-          ["A 6-stage feature-availability audit for undocumented data — failing closed",
-           "Apply the audit at ingestion, before model selection",
-           "Next: grouped splitting by user/product; validation on a later period",
-           "Repository: github.com/kkr45/criteo-conversion-research"],
-          S5_NOTES)
+def kicker_title(slide, kicker, kcolor, title, tcolor, title_size=32):
+    tb(slide, 0.72, 0.24, 9.0, 0.28, kicker, "Calibri", 11.5, kcolor, bold=True)
+    tb(slide, 0.70, 0.52, 12.0, 0.85, title, "Cambria", title_size, tcolor, bold=True)
+
+def card(slide, x, y, w, h, fill):
+    sh = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
+    sh.fill.solid(); sh.fill.fore_color.rgb = fill
+    sh.line.fill.background()
+    return sh
+
+def footer(slide, text, color):
+    tb(slide, 0.72, 6.98, 11.9, 0.30, text, "Calibri", 10, color)
+
+def set_notes(slide, i):
+    slide.notes_slide.placeholders[1].text = NOTES[i]
+
+# ---- Slide 1: cover (dark) ----
+s = prs.slides.add_slide(BLANK); bg(s, NAVY)
+for (x, y, d, fill, line) in [(8.10, 0.70, 4.10, NAVY, RGBColor(0x2C,0x39,0x45)),
+                              (8.77, 1.37, 2.76, NAVY, RGBColor(0x3A,0x48,0x56)),
+                              (9.43, 2.03, 1.44, RGBColor(0x3A,0x22,0x19), ORANGE)]:
+    sh = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(d), Inches(d))
+    sh.fill.solid(); sh.fill.fore_color.rgb = fill
+    if line: sh.line.color.rgb = line; sh.line.width = Pt(1.5)
+    else: sh.line.fill.background()
+tb(s, 9.45, 0.89, 1.40, 0.26, "LEAKAGE", "Calibri", 10.5, MUTED_L2, bold=True)
+tb(s, 9.45, 1.55, 1.40, 0.26, "AUDIT", "Calibri", 10.5, RGBColor(0x8B,0x9A,0xA8), bold=True)
+tb(s, 9.45, 2.62, 1.40, 0.26, "VALUE", "Calibri", 10.5, ORANGE, bold=True)
+tb(s, 0.90, 0.95, 4.00, 0.35, "ANLY 530  •  KA2 FINAL", "Calibri", 13, ORANGE, bold=True)
+tb(s, 0.85, 1.30, 7.6, 2.0, "Leakage-Aware Purchase\nConversion Prediction", "Cambria", 36, LIGHT, bold=True)
+tb(s, 0.90, 3.70, 6.40, 0.45, "What survives when the leak is removed?", "Calibri", 20, GOLD)
+tb(s, 0.90, 4.35, 6.00, 0.90, "A 0.955 average-precision model falls to 0.181 once a single\noutcome-derived field is removed — and the corrected model\nstill earns its keep.", "Calibri", 14.5, MUTED_L)
+sh = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.90), Inches(5.45), Inches(1.40), Pt(2))
+sh.fill.solid(); sh.fill.fore_color.rgb = ORANGE; sh.line.fill.background()
+tb(s, 0.90, 5.65, 4.00, 0.28, "PRESENTED BY", "Calibri", 10.5, MUTED_L2, bold=True)
+tb(s, 0.90, 5.98, 11.50, 0.70, "Kranthi Vanga  •  ANLY 530  •  1 December 2026", "Calibri", 13, FOOT_L)
+set_notes(s, 0)
+
+# ---- Slide 2: the problem (dark, 3 stat cards + quote) ----
+s = prs.slides.add_slide(BLANK); bg(s, NAVY)
+kicker_title(s, "THE PROBLEM", GOLD, "A 0.95 model can be useless", LIGHT)
+stats = [("0.955", ORANGE, "contaminated baseline AP —\ncarried by product_price"),
+         ("0.181", GOLD, "defensible model AP —\nthe honest number"),
+         ("0.774", TEAL, "price effect (B − D) —\nfour fifths of the score")]
+for i, (num, col, cap) in enumerate(stats):
+    x = 0.72 + i * 4.08
+    card(s, x, 2.05, 3.73, 2.00, CARD_DARK)
+    tb(s, x + 0.32, 2.25, 3.20, 0.80, num, "Cambria", 40, col, bold=True)
+    tb(s, x + 0.32, 3.10, 3.15, 0.80, cap, "Calibri", 13.5, MUTED_L)
+card(s, 0.72, 4.42, 11.89, 1.95, QUOTE_DARK)
+tb(s, 1.00, 4.45, 0.90, 1.20, "“", "Cambria", 88, ORANGE, bold=True)
+tb(s, 1.95, 4.62, 10.30, 1.00, "Removing one field — product_price — costs 0.774 average precision.\nThe question is not which algorithm wins, but what the data can honestly establish.", "Cambria", 19, LIGHT)
+tb(s, 1.95, 5.75, 10.30, 0.40, "Criteo Sponsored Search Conversion Log, 15,995,634 clicks, Aug–Nov 2020", "Calibri", 13, RGBColor(0xC3,0xAF,0xA6))
+footer(s, "Kranthi Vanga  •  ANLY 530 — KA2 Final  •  1 / 5", MUTED_L2)
+set_notes(s, 1)
+
+# ---- Slide 3: the evidence (light, figure + numbered points) ----
+s = prs.slides.add_slide(BLANK); bg(s, WHITE)
+kicker_title(s, "THE EVIDENCE", TEAL, "The cliff: 0.955 → 0.181", DARK)
+s.shapes.add_picture(str(OUT / "fig4_ap_ci.png"), Inches(0.72), Inches(1.55), width=Inches(7.0), height=Inches(4.9))
+points = [("01", ORANGE, "SECOND SAMPLE", "D is 0.185 on a fresh 500k sample —\nthe cliff reproduces."),
+          ("02", GOLD, "UNCERTAINTY", "95% CI [0.176, 0.187];\n30-day embargo holds D at 0.169."),
+          ("03", TEAL, "STILL USEFUL", "Top decile converts at 21.5%\nvs a 9.9% base rate (lift 2.17).")]
+for i, (num, col, head, body) in enumerate(points):
+    x = 8.05
+    y = 1.55 + i * 1.65
+    card(s, x, y, 4.55, 1.45, CARD_LIGHT)
+    tb(s, x + 0.30, y + 0.15, 1.0, 0.60, num, "Cambria", 32, col, bold=True)
+    tb(s, x + 1.30, y + 0.18, 3.0, 0.30, head, "Calibri", 12, DARK, bold=True)
+    tb(s, x + 1.30, y + 0.55, 3.0, 0.80, body, "Calibri", 13, MUTED_D)
+footer(s, "Test AP with 95% bootstrap CIs (2,000 resamples)  •  Kranthi Vanga  •  3 / 5", MUTED_L2)
+set_notes(s, 2)
+
+# ---- Slide 4: interpretation (dark, 3 cards + quote) ----
+s = prs.slides.add_slide(BLANK); bg(s, NAVY)
+kicker_title(s, "WHAT IT MEANS", GOLD, "Calibrated, stable — and modest", LIGHT)
+cards = [("CALIBRATED", ORANGE, "D-logistic ECE 0.009,\nslope 0.878 — probabilities\nmean what they say."),
+         ("STABLE", GOLD, "Second sample, rolling\nwindows, subgroups, and\na 30-day embargo agree."),
+         ("A TRIAGE TOOL", TEAL, "Recall 0.54 at the operating\nthreshold — finds half the\nconversions, flags 30% of clicks.")]
+for i, (head, col, body) in enumerate(cards):
+    x = 0.72 + i * 4.08
+    card(s, x, 2.05, 3.73, 2.60, CARD_DARK)
+    tb(s, x + 0.32, 2.30, 3.10, 0.35, head, "Calibri", 13, col, bold=True)
+    tb(s, x + 0.32, 2.80, 3.10, 1.60, body, "Calibri", 15, LIGHT)
+card(s, 0.72, 4.95, 11.89, 1.60, QUOTE_DARK)
+tb(s, 1.05, 5.15, 11.30, 0.40, "The limit to state plainly:  nb_clicks_1week timing is still uncertain, and performance is not causality.", "Cambria", 20, LIGHT)
+tb(s, 1.05, 6.05, 11.30, 0.35, "These numbers describe the 2020 Criteo log — re-validate before any deployment claim.", "Calibri", 12, MUTED_L)
+footer(s, "Kranthi Vanga  •  ANLY 530 — KA2 Final  •  4 / 5", MUTED_L2)
+set_notes(s, 3)
+
+# ---- Slide 5: contribution (light, numbered cards) ----
+s = prs.slides.add_slide(BLANK); bg(s, WHITE)
+kicker_title(s, "CONTRIBUTION", TEAL, "An audit that fails closed", DARK)
+cards = [("01", ORANGE, "MAP", "Every field against the\ndecision point — the click."),
+         ("02", GOLD, "TEST", "Sentinel rates, single-feature\nAP, drop-one ablations."),
+         ("03", TEAL, "SIGN OFF", "Undocumented fields are\ntreated as unavailable.")]
+for i, (num, col, head, body) in enumerate(cards):
+    x = 0.72 + i * 4.08
+    card(s, x, 1.65, 3.73, 3.35, CARD_LIGHT)
+    tb(s, x + 0.35, 1.90, 1.50, 0.75, num, "Cambria", 40, col, bold=True)
+    tb(s, x + 0.35, 2.75, 3.10, 0.30, head, "Calibri", 12, DARK, bold=True)
+    tb(s, x + 0.35, 3.12, 3.10, 1.10, body, "Calibri", 15, DARK)
+    tb(s, x + 0.35, 4.42, 3.10, 0.40, "Six stages, in the paper §5", "Calibri", 11, MUTED_D)
+card(s, 0.72, 5.35, 11.89, 1.05, WHITE)
+tb(s, 1.05, 5.52, 11.30, 0.40, "Next: apply the audit at ingestion, test grouped splitting, validate on a later period.", "Calibri", 15, DARK)
+tb(s, 1.05, 5.95, 11.30, 0.35, "Repository: github.com/kkr45/criteo-conversion-research  •  Thank you — I welcome your questions.", "Calibri", 12, MUTED_D)
+footer(s, "Kranthi Vanga  •  ANLY 530 — KA2 Final  •  5 / 5", MUTED_L2)
+set_notes(s, 4)
 
 out = HERE / "ANLY530_KA2_Research_Showcase.pptx"
 prs.save(str(out))
-words = sum(len(n.split()) for n in [S1_NOTES, S2_NOTES, S3_NOTES, S4_NOTES, S5_NOTES])
+words = sum(len(n.split()) for n in NOTES)
 print(f"Saved {out} ({out.stat().st_size/1024:.0f} KB); slides={len(prs.slides)}; narration words={words} (~{words/140:.1f} min at 140 wpm)")
