@@ -19,7 +19,9 @@
 - Files: `final_run.py`, `final_thoroughness.py`, `final_patch_weekly.py`, `build_final.py`,
   `outputs/metrics_final.json`, `outputs/final_run_log.txt`, `outputs/final_thoroughness_log.txt`,
   Figures 1–4 in `outputs/` (fig1_final_pr_curves, fig2_final_reliability_D, fig4_ap_ci,
-  fig5_precision_at_k). Test-score CSVs used for bootstrapping are derived row-level outputs held
+  fig5_precision_at_k). Showcase: `ANLY530_KA2_Research_Showcase.pptx` (5 slides, Option 1 —
+  narrated PowerPoint with camera; narration script in `ANLY530_KA2_Showcase_Narration_Script.md`
+  and in the slides' speaker notes; `build_showcase.py` rebuilds the deck). Test-score CSVs used for bootstrapping are derived row-level outputs held
   locally and are NOT committed. Reproduction: 15,995,634 rows scanned per sample, 500,000-row
   samples, seeds 530 and 531, Python 3.12.3 / pandas 3.1.1 / scikit-learn 1.9.1; main run 1,127 s.
 
