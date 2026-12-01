@@ -1,0 +1,965 @@
+{
+  "reproduction": {
+    "data_path": "/home/hatch/workspace/anly530/ka1-milestone2/data/CriteoSearchData",
+    "sample_rows": 500000,
+    "bootstrap_n": 2000,
+    "bootstrap_rng_seed": 42,
+    "milestone2_reference": {
+      "B_logistic_test_AP": 0.9553,
+      "D_logistic_test_AP": 0.181,
+      "D_gbm_test_AP_outputs_dir": 0.1856,
+      "D_gbm_test_AP_outputs_final_dir": 0.1866,
+      "note": "Milestone 2's two output dirs disagree on D-GBM (0.1856 vs 0.1866); this rerun is compared to both."
+    },
+    "versions": {
+      "python": "3.12.3",
+      "pandas": "3.1.1",
+      "numpy": "2.5.4",
+      "sklearn": "1.9.1",
+      "matplotlib": "3.11.2"
+    },
+    "runtime_seconds": 1127.3,
+    "thoroughness_runtime_seconds": 597.6
+  },
+  "seed530": {
+    "splits": {
+      "train": {
+        "rows": 300000,
+        "first_utc": "2020-08-03 07:25:18+00:00",
+        "last_utc": "2020-09-29 22:50:32+00:00",
+        "prevalence": 0.11360666666666666
+      },
+      "validation": {
+        "rows": 100000,
+        "first_utc": "2020-09-29 22:50:47+00:00",
+        "last_utc": "2020-10-16 19:04:50+00:00",
+        "prevalence": 0.10274
+      },
+      "test": {
+        "rows": 100000,
+        "first_utc": "2020-10-16 19:04:54+00:00",
+        "last_utc": "2020-11-02 07:24:28+00:00",
+        "prevalence": 0.09908
+      }
+    },
+    "scanned": 15995634,
+    "results": {
+      "B_logistic": {
+        "test": {
+          "AP": 0.9553379703510901,
+          "ROC_AUC": 0.9880744449745723,
+          "log_loss": 0.048784272065558555,
+          "Brier": 0.010778663197199414,
+          "prevalence": 0.09908,
+          "rows": 100000
+        },
+        "validation": {
+          "AP": 0.9544882674845678,
+          "ROC_AUC": 0.9874809013972505,
+          "log_loss": 0.050974036754911946,
+          "Brier": 0.01137712990820381,
+          "prevalence": 0.10274,
+          "rows": 100000
+        }
+      },
+      "D_logistic": {
+        "test": {
+          "AP": 0.1809700609237941,
+          "ROC_AUC": 0.7008747487272284,
+          "log_loss": 0.3007948589287828,
+          "Brier": 0.0858625230004096,
+          "prevalence": 0.09908,
+          "rows": 100000
+        },
+        "validation": {
+          "AP": 0.1885719920541834,
+          "ROC_AUC": 0.6962031143103632,
+          "log_loss": 0.308552020857861,
+          "Brier": 0.08840892884755505,
+          "prevalence": 0.10274,
+          "rows": 100000
+        }
+      },
+      "D_gbm": {
+        "test": {
+          "AP": 0.18564498740079205,
+          "ROC_AUC": 0.7046186104049992,
+          "log_loss": 0.29920208488488614,
+          "Brier": 0.0852723872135538,
+          "prevalence": 0.09908,
+          "rows": 100000
+        },
+        "validation": {
+          "AP": 0.1910498655752087,
+          "ROC_AUC": 0.6983675380090285,
+          "log_loss": 0.30754108822343534,
+          "Brier": 0.08806796495865903,
+          "prevalence": 0.10274,
+          "rows": 100000
+        }
+      }
+    },
+    "B_logistic_vs_milestone2": {
+      "milestone2_APs": [
+        0.9553
+      ],
+      "rerun_AP": 0.9553379703510901,
+      "status": "MATCH"
+    },
+    "D_logistic_vs_milestone2": {
+      "milestone2_APs": [
+        0.181
+      ],
+      "rerun_AP": 0.1809700609237941,
+      "status": "MATCH"
+    },
+    "D_gbm_vs_milestone2": {
+      "milestone2_APs": [
+        0.1856,
+        0.1866
+      ],
+      "rerun_AP": 0.18564498740079205,
+      "status": "MATCH"
+    }
+  },
+  "single_feature_logistic_seed530": {
+    "product_price": {
+      "AP": 0.9400780904319741,
+      "ROC_AUC": 0.966744045215987,
+      "log_loss": 0.05637558643409297,
+      "Brier": 0.011010255815621216,
+      "prevalence": 0.09908,
+      "rows": 100000
+    },
+    "nb_clicks_1week": {
+      "AP": 0.11237951781527858,
+      "ROC_AUC": 0.5436624194061637,
+      "log_loss": 0.3232180304439578,
+      "Brier": 0.08931477665070497,
+      "prevalence": 0.09908,
+      "rows": 100000
+    },
+    "SalesAmountInEuro": {
+      "AP": 0.5744826129033372,
+      "ROC_AUC": 0.5384537747274929,
+      "log_loss": 0.28142964725012853,
+      "Brier": 0.07081203426307758,
+      "prevalence": 0.09908,
+      "rows": 100000
+    },
+    "time_delay_for_conversion": {
+      "AP": 0.533511609787136,
+      "ROC_AUC": 0.4966693580944691,
+      "log_loss": 0.23095596935267873,
+      "Brier": 0.05721740566139182,
+      "prevalence": 0.09908,
+      "rows": 100000
+    }
+  },
+  "rolling_windows_D_logistic_seed530": {
+    "W1_train_first40_test_last20": {
+      "train_rows": 200000,
+      "test_rows": 100000,
+      "train_range": "2020-08-03 07:25:18+00:00 .. 2020-09-12 00:58:34+00:00",
+      "test_range": "2020-10-16 19:04:54+00:00 .. 2020-11-02 07:24:28+00:00",
+      "AP": 0.1722468915112502,
+      "ROC_AUC": 0.6920249577648799,
+      "log_loss": 0.3034506523006751,
+      "Brier": 0.08663513169537937,
+      "prevalence": 0.09908,
+      "rows": 100000
+    },
+    "W2_train_20to60_test_last20": {
+      "train_rows": 200000,
+      "test_rows": 100000,
+      "train_range": "2020-08-23 16:20:33+00:00 .. 2020-09-29 22:50:32+00:00",
+      "test_range": "2020-10-16 19:04:54+00:00 .. 2020-11-02 07:24:28+00:00",
+      "AP": 0.1814987681948887,
+      "ROC_AUC": 0.7015471106994365,
+      "log_loss": 0.3007364176346787,
+      "Brier": 0.08584863655557902,
+      "prevalence": 0.09908,
+      "rows": 100000
+    }
+  },
+  "embargo_redesign_seed530": {
+    "design": {
+      "train_before": "2020-09-03 00:00 UTC",
+      "gap_excluded": "2020-09-03 to 2020-10-02 (30 days)",
+      "test_from": "2020-10-03 00:00 UTC",
+      "train_rows": 153507,
+      "gap_rows_excluded": 163586,
+      "test_rows": 182907,
+      "train_range": "2020-08-03 07:25:18+00:00 .. 2020-09-02 23:59:58+00:00",
+      "test_range": "2020-10-03 00:00:06+00:00 .. 2020-11-02 07:24:28+00:00",
+      "train_prevalence": 0.11490029770629352,
+      "test_prevalence": 0.10090373796519543
+    },
+    "D_logistic": {
+      "AP": 0.16886511786645603,
+      "ROC_AUC": 0.6803192357668383,
+      "log_loss": 0.30872107025765105,
+      "Brier": 0.0880335859978382,
+      "prevalence": 0.10090373796519543,
+      "rows": 182907
+    },
+    "B_logistic": {
+      "AP": 0.9528730566840434,
+      "ROC_AUC": 0.9870566576370561,
+      "log_loss": 0.051206665168312224,
+      "Brier": 0.01146858743846071,
+      "prevalence": 0.10090373796519543,
+      "rows": 182907
+    }
+  },
+  "practical_value_seed530_test": {
+    "test_prevalence": 0.09908,
+    "test_rows": 100000,
+    "precision_recall_at_k": {
+      "D_logistic": [
+        {
+          "fraction": 0.05,
+          "k": 5000,
+          "precision": 0.2304,
+          "recall": 0.11626968106580542,
+          "lift": 2.325,
+          "top_conversion_rate": 0.2304
+        },
+        {
+          "fraction": 0.1,
+          "k": 10000,
+          "precision": 0.2147,
+          "recall": 0.21669358094469116,
+          "lift": 2.167,
+          "top_conversion_rate": 0.2147
+        },
+        {
+          "fraction": 0.2,
+          "k": 20000,
+          "precision": 0.19285,
+          "recall": 0.38928138877674606,
+          "lift": 1.946,
+          "top_conversion_rate": 0.19285
+        }
+      ],
+      "D_gbm": [
+        {
+          "fraction": 0.05,
+          "k": 5000,
+          "precision": 0.245,
+          "recall": 0.12363746467501009,
+          "lift": 2.473,
+          "top_conversion_rate": 0.245
+        },
+        {
+          "fraction": 0.1,
+          "k": 10000,
+          "precision": 0.222,
+          "recall": 0.22406136455389583,
+          "lift": 2.241,
+          "top_conversion_rate": 0.222
+        },
+        {
+          "fraction": 0.2,
+          "k": 20000,
+          "precision": 0.1939,
+          "recall": 0.3914008881711748,
+          "lift": 1.957,
+          "top_conversion_rate": 0.1939
+        }
+      ]
+    },
+    "tie_note": "Predicted probabilities tie heavily (identical one-hot feature patterns). precision@k ranks by descending p with ties broken by stable sort, i.e. chronological order within a tie; P@k at a tied boundary is therefore order-dependent and is reported under that rule."
+  },
+  "calibration_seed530_test_D": {
+    "D_logistic": {
+      "bins": [
+        {
+          "bin": 0,
+          "n": 56986,
+          "mean_pred": 0.0548,
+          "frac_pos": 0.0515
+        },
+        {
+          "bin": 1,
+          "n": 34041,
+          "mean_pred": 0.1543,
+          "frac_pos": 0.1469
+        },
+        {
+          "bin": 2,
+          "n": 6504,
+          "mean_pred": 0.2409,
+          "frac_pos": 0.2086
+        },
+        {
+          "bin": 3,
+          "n": 1903,
+          "mean_pred": 0.3382,
+          "frac_pos": 0.2507
+        },
+        {
+          "bin": 4,
+          "n": 452,
+          "mean_pred": 0.4356,
+          "frac_pos": 0.2588
+        },
+        {
+          "bin": 5,
+          "n": 81,
+          "mean_pred": 0.5409,
+          "frac_pos": 0.1852
+        },
+        {
+          "bin": 6,
+          "n": 33,
+          "mean_pred": 0.6264,
+          "frac_pos": 0.1515
+        },
+        {
+          "bin": 7,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        },
+        {
+          "bin": 8,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        },
+        {
+          "bin": 9,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        }
+      ],
+      "ECE": 0.0094,
+      "slope": 0.878,
+      "intercept": -0.335
+    },
+    "D_gbm": {
+      "bins": [
+        {
+          "bin": 0,
+          "n": 53882,
+          "mean_pred": 0.0563,
+          "frac_pos": 0.049
+        },
+        {
+          "bin": 1,
+          "n": 37001,
+          "mean_pred": 0.1539,
+          "frac_pos": 0.1409
+        },
+        {
+          "bin": 2,
+          "n": 7823,
+          "mean_pred": 0.2401,
+          "frac_pos": 0.2183
+        },
+        {
+          "bin": 3,
+          "n": 1231,
+          "mean_pred": 0.3309,
+          "frac_pos": 0.2656
+        },
+        {
+          "bin": 4,
+          "n": 51,
+          "mean_pred": 0.4372,
+          "frac_pos": 0.3725
+        },
+        {
+          "bin": 5,
+          "n": 12,
+          "mean_pred": 0.5187,
+          "frac_pos": 0.3333
+        },
+        {
+          "bin": 6,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        },
+        {
+          "bin": 7,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        },
+        {
+          "bin": 8,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        },
+        {
+          "bin": 9,
+          "n": 0,
+          "mean_pred": null,
+          "frac_pos": null
+        }
+      ],
+      "ECE": 0.0113,
+      "slope": 1.019,
+      "intercept": -0.092
+    }
+  },
+  "seed531": {
+    "splits": {
+      "train": {
+        "rows": 300000,
+        "first_utc": "2020-08-03 07:24:31+00:00",
+        "last_utc": "2020-09-29 23:35:08+00:00",
+        "prevalence": 0.11422
+      },
+      "validation": {
+        "rows": 100000,
+        "first_utc": "2020-09-29 23:35:13+00:00",
+        "last_utc": "2020-10-16 19:33:17+00:00",
+        "prevalence": 0.10173
+      },
+      "test": {
+        "rows": 100000,
+        "first_utc": "2020-10-16 19:33:24+00:00",
+        "last_utc": "2020-11-02 07:24:29+00:00",
+        "prevalence": 0.09856
+      }
+    },
+    "scanned": 15995634,
+    "results": {
+      "B_logistic": {
+        "test": {
+          "AP": 0.9565999091886862,
+          "ROC_AUC": 0.9887523970935825,
+          "log_loss": 0.04584258897431296,
+          "Brier": 0.010035861656379218,
+          "prevalence": 0.09856,
+          "rows": 100000
+        },
+        "validation": {
+          "AP": 0.955008392783957,
+          "ROC_AUC": 0.9878313088759995,
+          "log_loss": 0.04819250448550423,
+          "Brier": 0.010642641765870629,
+          "prevalence": 0.10173,
+          "rows": 100000
+        }
+      },
+      "D_logistic": {
+        "test": {
+          "AP": 0.18534029670747554,
+          "ROC_AUC": 0.7030194279115537,
+          "log_loss": 0.29854522543257755,
+          "Brier": 0.08514803753436587,
+          "prevalence": 0.09856,
+          "rows": 100000
+        },
+        "validation": {
+          "AP": 0.1890969007579426,
+          "ROC_AUC": 0.7008846387511525,
+          "log_loss": 0.305346553118977,
+          "Brier": 0.08753347868766917,
+          "prevalence": 0.10173,
+          "rows": 100000
+        }
+      },
+      "D_gbm": {
+        "test": {
+          "AP": 0.18778561375823707,
+          "ROC_AUC": 0.7065235846311125,
+          "log_loss": 0.2977513486657271,
+          "Brier": 0.08491587448266857,
+          "prevalence": 0.09856,
+          "rows": 100000
+        },
+        "validation": {
+          "AP": 0.19598601979064198,
+          "ROC_AUC": 0.7032933581008871,
+          "log_loss": 0.3044212264874002,
+          "Brier": 0.08718908655334477,
+          "prevalence": 0.10173,
+          "rows": 100000
+        }
+      }
+    }
+  },
+  "bootstrap_95CI_2000": {
+    "seed530": {
+      "B_logistic": {
+        "AP": {
+          "point": 0.9553379703510901,
+          "ci95": [
+            0.9519465396193855,
+            0.9586058059586715
+          ]
+        },
+        "ROC_AUC": {
+          "point": 0.9880744449745723,
+          "ci95": [
+            0.9869773936937554,
+            0.9891782704778324
+          ]
+        },
+        "log_loss": {
+          "point": 0.048784272065558555,
+          "ci95": [
+            0.046829336902776984,
+            0.05087627267130109
+          ]
+        },
+        "Brier": {
+          "point": 0.010778663197199414,
+          "ci95": [
+            0.010203873154288313,
+            0.011383758502604048
+          ]
+        }
+      },
+      "D_logistic": {
+        "AP": {
+          "point": 0.1809700609237941,
+          "ci95": [
+            0.17603070025325473,
+            0.18652217428322096
+          ]
+        },
+        "ROC_AUC": {
+          "point": 0.7008747487272284,
+          "ci95": [
+            0.6957104007058317,
+            0.7057384781603095
+          ]
+        },
+        "log_loss": {
+          "point": 0.3007948589287828,
+          "ci95": [
+            0.2972925168709411,
+            0.30454782696563054
+          ]
+        },
+        "Brier": {
+          "point": 0.0858625230004096,
+          "ci95": [
+            0.08459218989197499,
+            0.08720932178728164
+          ]
+        }
+      },
+      "D_gbm": {
+        "AP": {
+          "point": 0.18564498740079205,
+          "ci95": [
+            0.18044448295701349,
+            0.19121575569717175
+          ]
+        },
+        "ROC_AUC": {
+          "point": 0.7046186104049992,
+          "ci95": [
+            0.6995486646279065,
+            0.7094675138321094
+          ]
+        },
+        "log_loss": {
+          "point": 0.29920208488488614,
+          "ci95": [
+            0.29584806382671214,
+            0.302923590825748
+          ]
+        },
+        "Brier": {
+          "point": 0.0852723872135538,
+          "ci95": [
+            0.08403367088305663,
+            0.08664161909452847
+          ]
+        }
+      },
+      "paired_differences_AP": {
+        "D_GBM_minus_D_logistic_AP": {
+          "ci95": [
+            0.0013634808347084298,
+            0.007947827131516464
+          ],
+          "mean": 0.0046362248813805775,
+          "point": 0.004674926476997937
+        },
+        "B_logistic_minus_D_logistic_AP": {
+          "ci95": [
+            0.7679454632824401,
+            0.779720806280017
+          ],
+          "mean": 0.774178366368016,
+          "point": 0.774367909427296
+        }
+      }
+    },
+    "seed531": {
+      "B_logistic": {
+        "AP": {
+          "point": 0.9565999091886862,
+          "ci95": [
+            0.9533940696606507,
+            0.9597801054211367
+          ]
+        },
+        "ROC_AUC": {
+          "point": 0.9887523970935825,
+          "ci95": [
+            0.9876941672385429,
+            0.9898244858579922
+          ]
+        },
+        "log_loss": {
+          "point": 0.04584258897431296,
+          "ci95": [
+            0.04395770785451327,
+            0.04775880296552694
+          ]
+        },
+        "Brier": {
+          "point": 0.010035861656379218,
+          "ci95": [
+            0.009509990116745515,
+            0.010600237603208551
+          ]
+        }
+      },
+      "D_logistic": {
+        "AP": {
+          "point": 0.18534029670747554,
+          "ci95": [
+            0.18028070103760652,
+            0.19088945562734363
+          ]
+        },
+        "ROC_AUC": {
+          "point": 0.7030194279115537,
+          "ci95": [
+            0.6983004317597378,
+            0.7078750441713434
+          ]
+        },
+        "log_loss": {
+          "point": 0.29854522543257755,
+          "ci95": [
+            0.29489615226648913,
+            0.30220596201923094
+          ]
+        },
+        "Brier": {
+          "point": 0.08514803753436587,
+          "ci95": [
+            0.08383808732424143,
+            0.08646014795871806
+          ]
+        }
+      },
+      "D_gbm": {
+        "AP": {
+          "point": 0.18778561375823707,
+          "ci95": [
+            0.1825361701739503,
+            0.19335970647644143
+          ]
+        },
+        "ROC_AUC": {
+          "point": 0.7065235846311125,
+          "ci95": [
+            0.701835004340968,
+            0.7113509880241683
+          ]
+        },
+        "log_loss": {
+          "point": 0.2977513486657271,
+          "ci95": [
+            0.2942032663979882,
+            0.3013862468121983
+          ]
+        },
+        "Brier": {
+          "point": 0.08491587448266857,
+          "ci95": [
+            0.08359572950822813,
+            0.08620249044284696
+          ]
+        }
+      },
+      "paired_differences_AP": {
+        "D_GBM_minus_D_logistic_AP": {
+          "ci95": [
+            -0.0010501560557448018,
+            0.005818957130803409
+          ],
+          "mean": 0.002387086725961192,
+          "point": 0.0024453170507615363
+        },
+        "B_logistic_minus_D_logistic_AP": {
+          "ci95": [
+            0.7649630433938643,
+            0.7769352293630343
+          ],
+          "mean": 0.7710699865684969,
+          "point": 0.7712596124812107
+        }
+      }
+    }
+  },
+  "thoroughness": {
+    "duplicate_sensitivity": {
+      "exact_duplicate_rows_in_seed530_sample": 21,
+      "exact_duplicate_rows_in_test_set": 2,
+      "test_rows_after_dedup": 99998,
+      "D_logistic_test_AP_main": 0.1809700609237941,
+      "D_logistic_test_AP_dedup_test": 0.18097164829600848,
+      "change_AP_dedup_minus_main": 2e-06
+    },
+    "subgroup_temporal_stability_seed530_test": {
+      "by_week_of_test": [
+        {
+          "bin_start_utc": "2020-10-16 00:00:00+00:00",
+          "bin_end_utc": "2020-10-23 00:00:00+00:00",
+          "n": 37814,
+          "prevalence": 0.1022,
+          "conversions": 3863,
+          "D_logistic_AP": 0.1896,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.195,
+          "D_gbm_AP_note": null
+        },
+        {
+          "bin_start_utc": "2020-10-23 00:00:00+00:00",
+          "bin_end_utc": "2020-10-30 00:00:00+00:00",
+          "n": 42286,
+          "prevalence": 0.0966,
+          "conversions": 4083,
+          "D_logistic_AP": 0.1731,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1782,
+          "D_gbm_AP_note": null
+        },
+        {
+          "bin_start_utc": "2020-10-30 00:00:00+00:00",
+          "bin_end_utc": "2020-11-03 00:00:00+00:00",
+          "n": 19900,
+          "prevalence": 0.0986,
+          "conversions": 1962,
+          "D_logistic_AP": 0.1825,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1848,
+          "D_gbm_AP_note": null
+        }
+      ],
+      "by_device_type": [
+        {
+          "device_type": "7E56C27BFF0305E788DA55A029EC4988",
+          "n": 53724,
+          "prevalence": 0.0644,
+          "conversions": 3459,
+          "D_logistic_AP": 0.1221,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1284,
+          "D_gbm_AP_note": null
+        },
+        {
+          "device_type": "D7D1FB49049702BF6338894757E0D959",
+          "n": 38896,
+          "prevalence": 0.144,
+          "conversions": 5600,
+          "D_logistic_AP": 0.2068,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.2103,
+          "D_gbm_AP_note": null
+        },
+        {
+          "device_type": "FF2C446555E3822B0E0FC3406116E86D",
+          "n": 7338,
+          "prevalence": 0.1157,
+          "conversions": 849,
+          "D_logistic_AP": 0.1577,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1634,
+          "D_gbm_AP_note": null
+        },
+        {
+          "device_type": "B432A885981287B47E08B41E802860B2",
+          "n": 27,
+          "prevalence": 0.0,
+          "conversions": 0,
+          "D_logistic_AP": null,
+          "D_logistic_AP_note": "too few for stable AP (n=27, conversions=0)",
+          "D_gbm_AP": null,
+          "D_gbm_AP_note": "too few for stable AP (n=27, conversions=0)"
+        },
+        {
+          "device_type": "-1",
+          "n": 15,
+          "prevalence": 0.0,
+          "conversions": 0,
+          "D_logistic_AP": null,
+          "D_logistic_AP_note": "too few for stable AP (n=15, conversions=0)",
+          "D_gbm_AP": null,
+          "D_gbm_AP_note": "too few for stable AP (n=15, conversions=0)"
+        }
+      ],
+      "by_device_type_note": "5 distinct device_type values in test; AP reported only where n>=200 and conversions>=30, otherwise n/prevalence only.",
+      "by_product_category1_top5_plus_others": [
+        {
+          "product_category1": "-1",
+          "n": 33531,
+          "prevalence": 0.1127,
+          "conversions": 3779,
+          "D_logistic_AP": 0.1587,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1546,
+          "D_gbm_AP_note": null
+        },
+        {
+          "product_category1": "033E492229C2222EFAA16EE8A6462D8B",
+          "n": 14955,
+          "prevalence": 0.1095,
+          "conversions": 1638,
+          "D_logistic_AP": 0.1738,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1862,
+          "D_gbm_AP_note": null
+        },
+        {
+          "product_category1": "7F286560861764CCB93C90B7AA833949",
+          "n": 12476,
+          "prevalence": 0.0927,
+          "conversions": 1157,
+          "D_logistic_AP": 0.2019,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.2084,
+          "D_gbm_AP_note": null
+        },
+        {
+          "product_category1": "62D6A49514020FA0B2E434DB0B506005",
+          "n": 9116,
+          "prevalence": 0.0818,
+          "conversions": 746,
+          "D_logistic_AP": 0.2205,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.2206,
+          "D_gbm_AP_note": null
+        },
+        {
+          "product_category1": "7532B3FBAFEC164460C4ED6FEB0C022C",
+          "n": 5215,
+          "prevalence": 0.0709,
+          "conversions": 370,
+          "D_logistic_AP": 0.1914,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.2036,
+          "D_gbm_AP_note": null
+        },
+        {
+          "product_category1": "__ALL_OTHERS__",
+          "n": 24707,
+          "prevalence": 0.0898,
+          "conversions": 2218,
+          "D_logistic_AP": 0.1939,
+          "D_logistic_AP_note": null,
+          "D_gbm_AP": 0.1927,
+          "D_gbm_AP_note": null
+        }
+      ],
+      "by_week_note": "Weekly bins corrected 2026-12-01: the first version's edges ended 2020-10-30 and dropped the Oct 30-Nov 2 rows; this version covers all 100,000 test rows in 3 bins."
+    },
+    "nb_clicks_timing_audit_seed530": {
+      "sentinel_minus1_rate_by_Sale": {
+        "0": 41.929,
+        "1": 45.402
+      },
+      "distribution": {
+        "n_valid": 288469,
+        "n_minus1": 211531,
+        "n_missing": 0,
+        "mean": 391.531,
+        "median": 38.0,
+        "q25": 5.0,
+        "q75": 206.0,
+        "q99": 7573.0,
+        "max": 23822.0,
+        "pct_eq_0": 10.72,
+        "distinct_values": 4298
+      },
+      "mean_by_Sale": {
+        "0": 236.906,
+        "1": 131.496
+      },
+      "evidence_statement": "nb_clicks_1week has no timestamp of its own in the log, so the data alone cannot prove it was known at click time. The check is therefore indirect: outcome-derived fields in this log show extreme label-dependence (product_price is 0.0 for 100% of non-conversions; SalesAmountInEuro/time_delay are -1 for 100% of non-conversions). nb_clicks_1week does NOT show that pattern: its -1 sentinel rate is 41.929% for non-conversions vs 45.402% for conversions, and its mean among valid (non-sentinel) values is 408.684 vs 241.676. That is consistent with, but does not prove, click-time availability; the timing remains uncertain and the feature is retained in arm D only with this caveat, as in Milestone 2.",
+      "mean_valid_only_by_Sale": {
+        "0": 408.684,
+        "1": 241.676
+      }
+    },
+    "operating_point_validation_F1_threshold": {
+      "D_logistic": {
+        "rule": "threshold maximising F1 on the validation set only",
+        "threshold": 0.14652273813100122,
+        "validation_F1_at_threshold": 0.2762,
+        "validation_rows": 100000,
+        "test_confusion_matrix": {
+          "TN": 65905,
+          "FP": 24187,
+          "FN": 4558,
+          "TP": 5350
+        },
+        "test_precision": 0.1811,
+        "test_recall": 0.54,
+        "test_F1": 0.2713,
+        "test_specificity": 0.7315,
+        "test_predicted_positive_rate": 0.2954
+      },
+      "D_gbm": {
+        "rule": "threshold maximising F1 on the validation set only",
+        "threshold": 0.15418973714312223,
+        "validation_F1_at_threshold": 0.2771,
+        "validation_rows": 100000,
+        "test_confusion_matrix": {
+          "TN": 65741,
+          "FP": 24351,
+          "FN": 4465,
+          "TP": 5443
+        },
+        "test_precision": 0.1827,
+        "test_recall": 0.5494,
+        "test_F1": 0.2742,
+        "test_specificity": 0.7297,
+        "test_predicted_positive_rate": 0.2979
+      }
+    },
+    "second_sample_overlap": {
+      "seed530_rows": 500000,
+      "seed531_rows": 500000,
+      "shared_rows_exact_all23_columns_hash": 15757,
+      "shared_pct_of_500k_hash": 3.151,
+      "shared_rows_timestamp_user_product_key": 15762,
+      "shared_pct_of_500k_key": 3.152,
+      "note": "Row hashes use pd.util.hash_pandas_object over all 23 columns; the key check is an independent cross-check. Two independent uniform 500k samples from 15,995,634 rows are expected to share ~500k^2/16M = ~15,625 rows (~3.1%) by chance."
+    },
+    "bootstrap_practical_value_D_logistic_seed530": {
+      "n_boot": 2000,
+      "rng_seed": 42,
+      "precision_at_10pct": {
+        "point": 0.2147,
+        "ci95": [
+          0.2068,
+          0.2228
+        ]
+      },
+      "recall_at_10pct": {
+        "point": 0.21669358094469116,
+        "ci95": [
+          0.20973303568782065,
+          0.22375390519738425
+        ]
+      }
+    }
+  }
+}

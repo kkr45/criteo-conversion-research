@@ -1,0 +1,46 @@
+[2026-12-01 20:12:36 UTC] python=3.12.3 pandas=3.1.1 numpy=2.5.4 sklearn=1.9.1 matplotlib=3.11.2
+[2026-12-01 20:12:36 UTC] DATA=/home/hatch/workspace/anly530/ka1-milestone2/data/CriteoSearchData
+[2026-12-01 20:16:56 UTC] seed 530: scanned=15,995,634 retained=500,000 (259.4s)
+[2026-12-01 20:16:56 UTC] seed 530 splits: {"train": {"rows": 300000, "first_utc": "2020-08-03 07:25:18+00:00", "last_utc": "2020-09-29 22:50:32+00:00", "prevalence": 0.11360666666666666}, "validation": {"rows": 100000, "first_utc": "2020-09-29 22:50:47+00:00", "last_utc": "2020-10-16 19:04:50+00:00", "prevalence": 0.10274}, "test": {"rows": 100000, "first_utc": "2020-10-16 19:04:54+00:00", "last_utc": "2020-11-02 07:24:28+00:00", "prevalence": 0.09908}}
+[2026-12-01 20:17:11 UTC] seed 530 B_logistic test AP=0.9553
+[2026-12-01 20:17:28 UTC] seed 530 D_logistic test AP=0.1810
+[2026-12-01 20:17:48 UTC] seed 530 D_gbm test AP=0.1856
+[2026-12-01 20:17:49 UTC] seed 530 test scores saved (312.3s total)
+[2026-12-01 20:17:49 UTC] seed530 B_logistic test AP=0.9553 vs M2 0.9553: MATCH
+[2026-12-01 20:17:49 UTC] seed530 D_logistic test AP=0.1810 vs M2 0.181: MATCH
+[2026-12-01 20:17:49 UTC] seed530 D_gbm test AP=0.1856 vs M2 0.1856: MATCH
+[2026-12-01 20:17:49 UTC] seed530 D_gbm test AP=0.1856 vs M2 0.1866: DIVERGES
+[2026-12-01 20:17:50 UTC] single-feature product_price: test AP=0.9401
+[2026-12-01 20:17:50 UTC] single-feature nb_clicks_1week: test AP=0.1124
+[2026-12-01 20:17:51 UTC] single-feature SalesAmountInEuro: test AP=0.5745
+[2026-12-01 20:17:51 UTC] single-feature time_delay_for_conversion: test AP=0.5335
+[2026-12-01 20:18:01 UTC] rolling D W1_train_first40_test_last20: test AP=0.1722
+[2026-12-01 20:18:10 UTC] rolling D W2_train_20to60_test_last20: test AP=0.1815
+[2026-12-01 20:18:19 UTC] embargo D_logistic: test AP=0.1689 (train=153,507 test=182,907)
+[2026-12-01 20:18:25 UTC] embargo B_logistic: test AP=0.9529 (train=153,507 test=182,907)
+[2026-12-01 20:18:26 UTC] practical D_logistic: P@10%=0.2147 R@10%=0.2167 ECE=0.0094
+[2026-12-01 20:18:26 UTC] practical D_gbm: P@10%=0.2220 R@10%=0.2241 ECE=0.0113
+[2026-12-01 20:22:48 UTC] seed 531: scanned=15,995,634 retained=500,000 (261.9s)
+[2026-12-01 20:22:49 UTC] seed 531 splits: {"train": {"rows": 300000, "first_utc": "2020-08-03 07:24:31+00:00", "last_utc": "2020-09-29 23:35:08+00:00", "prevalence": 0.11422}, "validation": {"rows": 100000, "first_utc": "2020-09-29 23:35:13+00:00", "last_utc": "2020-10-16 19:33:17+00:00", "prevalence": 0.10173}, "test": {"rows": 100000, "first_utc": "2020-10-16 19:33:24+00:00", "last_utc": "2020-11-02 07:24:29+00:00", "prevalence": 0.09856}}
+[2026-12-01 20:23:01 UTC] seed 531 B_logistic test AP=0.9566
+[2026-12-01 20:23:17 UTC] seed 531 D_logistic test AP=0.1853
+[2026-12-01 20:23:43 UTC] seed 531 D_gbm test AP=0.1878
+[2026-12-01 20:23:44 UTC] seed 531 test scores saved (317.2s total)
+[2026-12-01 20:23:44 UTC] verify seed530 B_logistic: AP sklearn=0.955338 fast=0.955338 | AUC sklearn=0.988074 fast=0.988074
+[2026-12-01 20:23:44 UTC] verify seed530 D_logistic: AP sklearn=0.180970 fast=0.180970 | AUC sklearn=0.700875 fast=0.700875
+[2026-12-01 20:23:45 UTC] verify seed530 D_gbm: AP sklearn=0.185645 fast=0.185645 | AUC sklearn=0.704619 fast=0.704619
+[2026-12-01 20:23:45 UTC] verify seed531 B_logistic: AP sklearn=0.956600 fast=0.956600 | AUC sklearn=0.988752 fast=0.988752
+[2026-12-01 20:23:45 UTC] verify seed531 D_logistic: AP sklearn=0.185340 fast=0.185340 | AUC sklearn=0.703019 fast=0.703019
+[2026-12-01 20:23:45 UTC] verify seed531 D_gbm: AP sklearn=0.187786 fast=0.187786 | AUC sklearn=0.706524 fast=0.706524
+[2026-12-01 20:23:45 UTC]   bootstrap 0/2000
+[2026-12-01 20:24:42 UTC]   bootstrap 500/2000
+[2026-12-01 20:25:40 UTC]   bootstrap 1000/2000
+[2026-12-01 20:26:37 UTC]   bootstrap 1500/2000
+[2026-12-01 20:27:34 UTC] bootstrap seed530 done: D_log AP CI=[0.17603070025325473, 0.18652217428322096], D_gbm AP CI=[0.18044448295701349, 0.19121575569717175]
+[2026-12-01 20:27:34 UTC]   bootstrap 0/2000
+[2026-12-01 20:28:31 UTC]   bootstrap 500/2000
+[2026-12-01 20:29:28 UTC]   bootstrap 1000/2000
+[2026-12-01 20:30:25 UTC]   bootstrap 1500/2000
+[2026-12-01 20:31:22 UTC] bootstrap seed531 done: D_log AP CI=[0.18028070103760652, 0.19088945562734363], D_gbm AP CI=[0.1825361701739503, 0.19335970647644143]
+[2026-12-01 20:31:24 UTC] figures saved: fig4_ap_ci.png, fig5_precision_at_k.png
+[2026-12-01 20:31:24 UTC] DONE in 1127.3s

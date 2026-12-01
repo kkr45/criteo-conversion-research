@@ -23,3 +23,12 @@ CriteoSearchData*
 # ...except the two aggregate tables above (negations must come after *.csv)
 !outputs/pr_curves_test.csv
 !outputs/calibration_test.csv
+# KA2 final aggregate outputs (no row-level data)
+!outputs/metrics_final.json
+!outputs/final_run_log.txt
+!outputs/final_thoroughness_log.txt
+!outputs/final_patch_log.txt
+!outputs/fig1_final_pr_curves.png
+!outputs/fig2_final_reliability_D.png
+!outputs/fig4_ap_ci.png
+!outputs/fig5_precision_at_k.png
